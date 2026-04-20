@@ -1,0 +1,4 @@
+image:
+  registry: localhost:5050
+config:
+  baseURL: /headlamp

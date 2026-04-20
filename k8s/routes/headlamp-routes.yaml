@@ -1,0 +1,25 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: headlamp-add-trail-slash
+  namespace: kube-system
+spec:
+  redirectRegex:
+    regex: "^(.+)/headlamp$"
+    replacement: "${1}/headlamp/"
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: headlamp
+  namespace: kube-system
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: PathPrefix(`/headlamp`)
+      middlewares:
+      - name: headlamp-add-trail-slash
+      services:
+        - name: headlamp
+          port: 80

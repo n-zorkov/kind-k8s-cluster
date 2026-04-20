@@ -1,0 +1,122 @@
+apiVersion: v1
+entries:
+  headlamp:
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/screenshots: |
+        - title: Cluster Overview
+          url: https://raw.githubusercontent.com/kubernetes-sigs/headlamp/screenshots/screenshots/cluster_overview.png
+        - title: Cluster Chooser
+          url: https://raw.githubusercontent.com/kubernetes-sigs/headlamp/screenshots/screenshots/cluster_chooser.png
+        - title: Nodes
+          url: https://raw.githubusercontent.com/kubernetes-sigs/headlamp/screenshots/screenshots/nodes.png
+        - title: Resource edition
+          url: https://raw.githubusercontent.com/kubernetes-sigs/headlamp/screenshots/screenshots/resource_edition.png
+        - title: Editor Documentation
+          url: https://raw.githubusercontent.com/kubernetes-sigs/headlamp/screenshots/screenshots/editor_documentation.png
+        - title: Terminal
+          url: https://raw.githubusercontent.com/kubernetes-sigs/headlamp/screenshots/screenshots/terminal.png
+      artifacthub.io/signKey: |
+        fingerprint: 2956B7F7167769370C93730C7264DA7B85D08A37
+        url: https://keys.openpgp.org/vks/v1/by-fingerprint/2956B7F7167769370C93730C7264DA7B85D08A37
+    apiVersion: v2
+    appVersion: 0.41.0
+    created: "2026-04-19T19:11:32.476327+05:00"
+    description: Headlamp is an easy-to-use and extensible Kubernetes web UI.
+    digest: 808a5390ff15b927bffa406782a15755a0d05401fde64f40fe8b87d735479c2e
+    home: https://headlamp.dev/
+    icon: https://raw.githubusercontent.com/kubernetes-sigs/headlamp/main/docs/headlamp_light.svg
+    keywords:
+    - kubernetes
+    - plugins
+    - kinvolk
+    - headlamp
+    - dashboard
+    - ui
+    - web
+    - monitoring
+    - logging
+    maintainers:
+    - name: kinvolk
+      url: https://kinvolk.io/
+    name: headlamp
+    sources:
+    - https://github.com/kubernetes-sigs/headlamp/tree/main/charts/headlamp
+    - https://github.com/kubernetes-sigs/headlamp
+    type: application
+    urls:
+    - headlamp-0.41.0.tgz
+    version: 0.41.0
+  kubernetes-dashboard:
+  - apiVersion: v2
+    created: "2026-04-19T19:11:32.490451+05:00"
+    dependencies:
+    - alias: nginx
+      condition: nginx.enabled
+      name: ingress-nginx
+      repository: https://kubernetes.github.io/ingress-nginx
+      version: 4.13.3
+    - condition: cert-manager.enabled
+      name: cert-manager
+      repository: https://charts.jetstack.io
+      version: v1.19.1
+    - condition: metrics-server.enabled
+      name: metrics-server
+      repository: https://kubernetes-sigs.github.io/metrics-server/
+      version: 3.13.0
+    - condition: kong.enabled
+      name: kong
+      repository: https://charts.konghq.com
+      version: 2.52.0
+    description: General-purpose web UI for Kubernetes clusters
+    digest: 81235ea58a91bbd6a0860633825997aab35d87926a9774e5094ee8a4da417cd5
+    home: https://github.com/kubernetes/dashboard
+    icon: https://raw.githubusercontent.com/kubernetes/kubernetes/master/logo/logo.svg
+    keywords:
+    - kubernetes
+    - dashboard
+    kubeVersion: '>=1.21.0-0'
+    maintainers:
+    - email: cdesaintmartin@wiremind.fr
+      name: desaintmartin
+    - email: s.florek91@gmail.com
+      name: floreks
+    name: kubernetes-dashboard
+    sources:
+    - https://github.com/kubernetes/dashboard
+    urls:
+    - kubernetes-dashboard-7.14.0.tgz
+    version: 7.14.0
+  traefik:
+  - annotations:
+      artifacthub.io/changes: "- \"feat(deps): update traefik docker tag to v3.6.13
+        (v39.0)\"\n- \"chore: :bento: merge back #1679 into v39.0\"\n- \"chore(release):
+        \U0001F680 publish v39.0.8\"\n"
+    apiVersion: v2
+    appVersion: v3.6.13
+    created: "2026-04-19T19:11:32.497455+05:00"
+    description: A Traefik based Kubernetes ingress controller
+    digest: 656f501318a2f10a8d3f25493460151348f3bfae442eb2a8d82482313c880e63
+    home: https://traefik.io/
+    icon: https://raw.githubusercontent.com/traefik/traefik/master/docs/content/assets/img/traefik.logo.png
+    keywords:
+    - traefik
+    - ingress
+    - networking
+    kubeVersion: '>=1.22.0-0'
+    maintainers:
+    - email: michel.loiseleur@traefik.io
+      name: mloiseleur
+    - email: remi.buisson@traefik.io
+      name: darkweaver87
+    - name: jnoordsij
+    name: traefik
+    sources:
+    - https://github.com/traefik/traefik-helm-chart
+    - https://github.com/traefik/traefik
+    type: application
+    urls:
+    - traefik-39.0.8.tgz
+    version: 39.0.8
+generated: "2026-04-19T19:11:32.474547+05:00"

@@ -1,0 +1,18 @@
+image:
+  registry: localhost:5050
+api:
+  insecure: true
+ports:
+  traefik:
+    hostPort: 8080
+  web:
+    hostPort: 80
+  websecure:
+    hostPort: 443
+service:
+  type: ClusterIP
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    effect: NoSchedule
+nodeSelector:
+  kubernetes.io/hostname: k8s-control-plane

@@ -1,0 +1,29 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: kubernetes-dashboard
+  namespace: kubernetes-dashboard
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`dashboard.local`) && PathPrefix(`/api/v1/login`)
+      services:
+        - name: kubernetes-dashboard-auth
+          port: 8000
+    - match: Host(`dashboard.local`) && PathPrefix(`/api/v1/csrftoken/login`)
+      services:
+        - name: kubernetes-dashboard-auth
+          port: 8000
+    - match: Host(`dashboard.local`) && PathPrefix(`/api/v1/me`)
+      services:
+        - name: kubernetes-dashboard-auth
+          port: 8000
+    - match: Host(`dashboard.local`) && PathPrefix(`/api`)
+      services:
+        - name: kubernetes-dashboard-api
+          port: 8000
+    - match: Host(`dashboard.local`)
+      services:
+        - name: kubernetes-dashboard-web
+          port: 8000

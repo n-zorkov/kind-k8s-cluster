@@ -1,0 +1,14 @@
+api:
+  image:
+    repository: localhost:5050/kubernetesui/dashboard-api
+auth:
+  image:
+    repository: localhost:5050/kubernetesui/dashboard-auth
+metricsScraper:
+  image:
+    repository: localhost:5050/kubernetesui/dashboard-metrics-scraper
+web:
+  image:
+    repository: localhost:5050/kubernetesui/dashboard-web
+kong:
+  enabled: false
